@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Dental | Premium Care by Nexa Digital Solution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --primary: #2563eb; --accent: #f0f7ff; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #ffffff; color: #1e293b; overflow-x: hidden; }
+        .font-outfit { font-family: 'Outfit', sans-serif; }
+        
+        /* Premium UI */
+        .glass-header { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(37, 99, 235, 0.1); }
+        .service-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .service-card:hover { transform: translateY(-15px); box-shadow: 0 30px 60px -15px rgba(37, 99, 235, 0.15); border-color: #2563eb; }
+        
+        /* Hero Pattern */
+        .hero-pattern {
+            background-color: #ffffff;
+            background-image: radial-gradient(#2563eb 0.5px, transparent 0.5px), radial-gradient(#2563eb 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0,10px 10px;
+            opacity: 0.03;
+        }
+
+        .cta-pulse { animation: pulse-blue 2s infinite; }
+        @keyframes pulse-blue { 
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); } 
+            70% { box-shadow: 0 0 0 15px rgba(37, 99, 235, 0); } 
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); } 
+        }
+    </style>
+</head>
+<body x-data="{ scrolled: false, mobileMenu: false }" @scroll.window="scrolled = (window.pageYOffset > 50)">
+
+    <div class="fixed bottom-6 right-6 z-[60] flex flex-col gap-4">
+        <a href="tel:+123456789" class="bg-blue-600 p-4 rounded-full shadow-2xl cta-pulse flex items-center gap-3 hover:scale-110 transition-all text-white">
+            <i data-lucide="phone-call" class="w-6 h-6"></i>
+            <span class="hidden md:block font-bold pr-2">Emergency Hub</span>
+        </a>
+    </div>
+
+    <nav :class="scrolled || mobileMenu ? 'py-4 glass-header' : 'py-8 bg-transparent'" class="fixed w-full z-50 transition-all duration-500 px-6 lg:px-16">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-200">
+                    <i data-lucide="activity" class="text-white w-6 h-6"></i>
+                </div>
+                <span class="text-2xl font-outfit font-black tracking-tighter uppercase text-slate-900">Nexa <span class="text-blue-600">Dental</span></span>
+            </div>
+
+            <div class="hidden lg:flex gap-10 text-[11px] font-bold tracking-widest uppercase text-slate-500">
+                <a href="#services" class="hover:text-blue-600 transition">Treatments</a>
+                <a href="#about" class="hover:text-blue-600 transition">The Clinic</a>
+                <a href="#team" class="hover:text-blue-600 transition">Specialists</a>
+                <a href="#contact" class="hover:text-blue-600 transition">Appointment</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden sm:block px-8 py-3 bg-slate-900 text-white rounded-full font-bold text-sm hover:bg-blue-600 transition-all shadow-xl shadow-slate-200">Book Visit</a>
+                <button @click="mobileMenu = !mobileMenu" class="lg:hidden text-slate-900">
+                    <i data-lucide="menu" x-show="!mobileMenu"></i>
+                    <i data-lucide="x" x-show="mobileMenu"></i>
+                </button>
+            </div>
+        </div>
+
+        <div x-show="mobileMenu" x-transition x-cloak class="lg:hidden absolute top-full left-0 w-full bg-white border-b border-slate-100 p-8 flex flex-col gap-6 text-center shadow-2xl">
+            <a @click="mobileMenu = false" href="#services" class="text-lg font-bold">Treatments</a>
+            <a @click="mobileMenu = false" href="#about" class="text-lg font-bold">The Clinic</a>
+            <a @click="mobileMenu = false" href="#team" class="text-lg font-bold">Our Doctors</a>
+            <a @click="mobileMenu = false" href="#contact" class="px-8 py-4 bg-blue-600 text-white rounded-xl font-bold">Book Appointment</a>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center pt-20 px-6 overflow-hidden">
+        <div class="absolute inset-0 hero-pattern"></div>
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div>
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-50 rounded-full mb-6 border border-blue-100">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-blue-600">Advanced Digital Dentistry 2026</span>
+                </div>
+                <h1 class="text-5xl md:text-8xl font-outfit font-black leading-[0.9] tracking-tighter mb-8 text-slate-900">
+                    Modern Care <br> For Your <span class="text-blue-600 italic underline decoration-blue-100">Smile.</span>
+                </h1>
+                <p class="text-slate-500 text-lg md:text-xl max-w-lg mb-10 leading-relaxed font-light">
+                    Experience world-class dental treatments with pain-free technology and expert specialists. Your perfect smile starts here.
+                </p>
+                <div class="flex flex-col sm:row gap-5">
+                    <button class="px-10 py-5 bg-blue-600 text-white rounded-2xl font-bold text-lg hover:bg-blue-700 shadow-2xl shadow-blue-200 transition-all">Book Online</button>
+                    <button class="px-10 py-5 bg-white text-slate-900 border border-slate-200 rounded-2xl font-bold text-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-3">
+                        <i data-lucide="video" class="text-blue-600 w-5 h-5"></i> Video Consult
+                    </button>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="relative z-10">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=2070" class="rounded-[3rem] shadow-2xl border-8 border-white object-cover h-[400px] md:h-[600px] w-full" alt="Dental Care">
+                </div>
+                <div class="absolute -top-10 -right-10 bg-white p-8 rounded-3xl shadow-2xl border border-blue-50 hidden md:block">
+                    <p class="text-4xl font-black text-blue-600">15k+</p>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Happy Patients</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-32 px-6 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl md:text-6xl font-outfit font-black text-slate-900 mb-6">World Class <span class="text-blue-600">Treatments.</span></h2>
+                    <p class="text-slate-500">From preventive care to complex reconstructive surgery, we use the latest technology to ensure your comfort.</p>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-md text-blue-600"><i data-lucide="chevron-left"></i></div>
+                    <div class="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center shadow-md text-white"><i data-lucide="chevron-right"></i></div>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-10 rounded-[2.5rem] service-card border border-white">
+                    <i data-lucide="sparkles" class="text-blue-600 w-10 h-10 mb-8"></i>
+                    <h3 class="text-2xl font-bold mb-4">Teeth Whitening</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Laser whitening systems that brighten your teeth up to 8 shades in one visit.</p>
+                    <button class="w-full py-4 bg-slate-50 rounded-xl font-bold text-xs uppercase tracking-widest text-blue-600 hover:bg-blue-600 hover:text-white transition-all">Details</button>
+                </div>
+                <div class="bg-white p-10 rounded-[2.5rem] service-card border border-white">
+                    <i data-lucide="shield-plus" class="text-blue-600 w-10 h-10 mb-8"></i>
+                    <h3 class="text-2xl font-bold mb-4">Dental Implants</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Permanent, natural-looking tooth replacement with 98% success rate.</p>
+                    <button class="w-full py-4 bg-slate-50 rounded-xl font-bold text-xs uppercase tracking-widest text-blue-600 hover:bg-blue-600 hover:text-white transition-all">Details</button>
+                </div>
+                <div class="bg-white p-10 rounded-[2.5rem] service-card border border-white">
+                    <i data-lucide="smile" class="text-blue-600 w-10 h-10 mb-8"></i>
+                    <h3 class="text-2xl font-bold mb-4">Orthodontics</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Invisalign and modern braces to align your smile with comfort and style.</p>
+                    <button class="w-full py-4 bg-slate-50 rounded-xl font-bold text-xs uppercase tracking-widest text-blue-600 hover:bg-blue-600 hover:text-white transition-all">Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+            <div class="grid grid-cols-2 gap-6">
+                <img src="https://orchiddigitals.com/wp-content/uploads/2023/03/A-dentist-chair-in-an-extremely-high-end-clinic-with-a-wall-mural-in-the-background-and-custom-printed-wallpaper-on-the-ceiling-768x1024.jpg    " class="rounded-3xl h-[400px] object-cover mt-12 shadow-xl" alt="Clinic Interior">
+                <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=1000" class="rounded-3xl h-[400px] object-cover shadow-xl" alt="Equipment">
+            </div>
+            <div>
+                <h2 class="text-4xl md:text-5xl font-outfit font-black mb-8">Your Safety & Comfort is <span class="text-blue-600">Priority #1.</span></h2>
+                <div class="space-y-8">
+                    <div class="flex gap-6 items-start">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex shrink-0 items-center justify-center text-blue-600"><i data-lucide="award"></i></div>
+                        <div>
+                            <h5 class="text-xl font-bold mb-2">Expert Specialists</h5>
+                            <p class="text-slate-500 text-sm">Our team consists of internationally trained dentists with 15+ years experience.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-start">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex shrink-0 items-center justify-center text-blue-600"><i data-lucide="microscope"></i></div>
+                        <div>
+                            <h5 class="text-xl font-bold mb-2">Advanced Equipment</h5>
+                            <p class="text-slate-500 text-sm">3D Imaging and Pain-free laser tech for ultra-precise diagnostics.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-start">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex shrink-0 items-center justify-center text-blue-600"><i data-lucide="clock"></i></div>
+                        <div>
+                            <h5 class="text-xl font-bold mb-2">24/7 Emergency Hub</h5>
+                            <p class="text-slate-500 text-sm">Always ready for dental trauma or acute pain at any hour.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="py-32 px-6 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-outfit font-black mb-4 uppercase italic">Master Specialists</h2>
+            <p class="text-slate-400 font-bold tracking-widest text-[10px] uppercase">Crafting perfect smiles daily</p>
+        </div>
+        <div class="grid md:grid-cols-4 gap-8">
+            <div class="group">
+                <div class="relative overflow-hidden rounded-[2.5rem] mb-6 h-[400px]">
+                    <img src="https://thumbs.dreamstime.com/b/young-female-doctor-posing-office-close-up-portrait-339897036.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Doctor">
+                    <div class="absolute bottom-6 left-6 right-6 p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 opacity-0 translate-y-10 group-hover:opacity-100 group-hover:translate-y-0 transition-all">
+                        <div class="flex justify-center gap-4 text-blue-400">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+                <h4 class="text-xl font-bold text-center">Dr. Sarah Miller</h4>
+                <p class="text-blue-500 text-xs text-center font-bold uppercase tracking-widest mt-2">Cosmetic Surgeon</p>
+            </div>
+            <div class="group">
+                <div class="relative overflow-hidden rounded-[2.5rem] mb-6 h-[400px]">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Doctor">
+                    <div class="absolute bottom-6 left-6 right-6 p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 opacity-0 translate-y-10 group-hover:opacity-100 group-hover:translate-y-0 transition-all">
+                        <div class="flex justify-center gap-4 text-blue-400">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+                <h4 class="text-xl font-bold text-center">Dr. James Wilson</h4>
+                <p class="text-blue-500 text-xs text-center font-bold uppercase tracking-widest mt-2">Implantologist</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-outfit font-black text-slate-900 mb-4">Investment In Your <span class="text-blue-600">Health</span></h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div class="p-12 rounded-[3rem] border border-slate-100 bg-white text-center hover:border-blue-600 transition-all">
+                <h4 class="text-xs font-black tracking-widest text-slate-400 uppercase mb-4">Check-up</h4>
+                <div class="text-5xl font-black text-slate-900 mb-8">$49</div>
+                <ul class="text-sm text-slate-500 space-y-4 mb-10">
+                    <li>3D X-Ray</li>
+                    <li>Consultation</li>
+                    <li>Professional Cleaning</li>
+                </ul>
+                <button class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-blue-600 transition-all">Book Now</button>
+            </div>
+            <div class="p-12 rounded-[3rem] bg-blue-600 text-center scale-105 shadow-2xl shadow-blue-200">
+                <h4 class="text-xs font-black tracking-widest text-blue-200 uppercase mb-4">Braces</h4>
+                <div class="text-5xl font-black text-white mb-8">$199<span class="text-sm text-blue-200">/mo</span></div>
+                <ul class="text-sm text-blue-100 space-y-4 mb-10">
+                    <li>Clear Aligners</li>
+                    <li>Monthly Adjustments</li>
+                    <li>Free Retainers</li>
+                </ul>
+                <button class="w-full py-4 bg-white text-blue-600 rounded-2xl font-bold hover:bg-slate-100 transition-all">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-6 bg-slate-50">
+        <div class="max-w-6xl mx-auto bg-white rounded-[4rem] p-10 md:p-24 shadow-2xl grid lg:grid-cols-2 gap-20 overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600/5 rounded-full blur-3xl -mr-32 -mt-32"></div>
+            <div>
+                <h2 class="text-5xl font-outfit font-black text-slate-900 mb-8 uppercase">Let's Restore <br> Your <span class="text-blue-600">Smile.</span></h2>
+                <div class="space-y-6">
+                    <div class="flex items-center gap-6 group">
+                        <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center group-hover:bg-blue-600 transition duration-500 group-hover:text-white">
+                            <i data-lucide="mail"></i>
+                        </div>
+                        <span class="text-lg font-bold">care@elitedental.com</span>
+                    </div>
+                    <div class="flex items-center gap-6 group">
+                        <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center group-hover:bg-blue-600 transition duration-500 group-hover:text-white">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <span class="text-lg font-bold">101 Medical Plaza, Smile City</span>
+                    </div>
+                </div>
+            </div>
+            <form class="space-y-6 relative z-10">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <input type="text" placeholder="Your Name" class="bg-slate-50 border-none rounded-2xl px-6 py-4 focus:ring-2 ring-blue-600 outline-none w-full">
+                    <input type="tel" placeholder="Phone Number" class="bg-slate-50 border-none rounded-2xl px-6 py-4 focus:ring-2 ring-blue-600 outline-none w-full">
+                </div>
+                <select class="bg-slate-50 border-none rounded-2xl px-6 py-4 focus:ring-2 ring-blue-600 outline-none w-full text-slate-400">
+                    <option>Select Procedure</option>
+                    <option>Whitening</option>
+                    <option>Implant Consultation</option>
+                </select>
+                <textarea placeholder="Describe your dental issue..." rows="4" class="bg-slate-50 border-none rounded-2xl px-6 py-4 focus:ring-2 ring-blue-600 outline-none w-full"></textarea>
+                <button class="w-full py-5 bg-blue-600 text-white font-black text-xl rounded-2xl hover:bg-slate-900 transition-all shadow-xl shadow-blue-200">CONFIRM APPOINTMENT</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-20 px-6 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center font-bold">N</div>
+                <span class="text-xl font-outfit font-black uppercase tracking-tight">Nexa <span class="text-blue-600">Digital</span></span>
+            </div>
+            <div class="flex gap-8 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                <a href="#" class="hover:text-blue-600 transition">Privacy Policy</a>
+                <a href="#" class="hover:text-blue-600 transition">Medical Terms</a>
+                <a href="#" class="hover:text-blue-600 transition">License #12345</a>
+            </div>
+            <p class="text-[10px] text-slate-400 font-bold uppercase">© 2026 NEXA DIGITAL SOLUTION. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
